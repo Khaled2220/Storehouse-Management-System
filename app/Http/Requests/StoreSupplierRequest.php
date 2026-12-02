@@ -21,7 +21,7 @@ class StoreSupplierRequest extends FormRequest
             'name' => ['required', 'string', 'max:255', 'unique:suppliers,name'],
             'contact_email' => ['nullable', 'email', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
-            'address' => ['nullable', 'string'],
+            'address' => ['nullable', 'string', 'max:1000'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
         ];
     }

@@ -26,16 +26,13 @@ class StockMovementResource extends JsonResource
             'created_by' => $this->created_by,
 
             'product' => $this->whenLoaded('product',
-                fn () => new ProductResource($this->product)
-            ),
+                fn () => new ProductResource($this->product)),
 
             'supplier' => $this->whenLoaded('supplier',
-                fn () => new SupplierResource($this->supplier)
-            ),
+                fn () => new SupplierResource($this->supplier)),
 
             'creator' => $this->whenLoaded('creator',
-                fn () => new UserResource($this->creator)
-            ),
+                fn () => new UserResource($this->creator)),
 
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),

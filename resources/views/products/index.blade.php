@@ -1,12 +1,11 @@
 @extends('layouts.app')
-
 @section('title', 'Products List')
-
 @section('content')
 
     <h2>Products List</h2>
-
+    
     @can('create', \App\Models\Product::class)
+        
         <a href="{{ route('products.create') }}" class="btn add-product-btn">
             Add New Product
         </a>
@@ -28,7 +27,7 @@
                     <td>{{ $product->name }}</td>
 
                     <td>
-                        <a href="{{ route('products.show', $product) }}" class="btn show-detail-btn" >
+                        <a href="{{ route('products.show', $product) }}" class="btn show-detail-btn">
                             Show Details
                         </a>
                     </td>
@@ -36,12 +35,11 @@
 
             @empty
                 <tr>
-                    <td colspan="7" class="text-center">
-                        No products found.
+                    <td colspan="2" class="text-center">
+                        No Products Found.
                     </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
-@include('layouts.partials.body')
 @endsection

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Events\SupplierCreated;
 use App\Models\Supplier;
+use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -11,7 +12,7 @@ use Throwable;
 
 class SupplierService
 {
-    public function __construct(private SupplierLogoStorage $logoStorage)
+    public function __construct(private SupplierLogoStorage $logoStorage, private NotificationService $notificationService)
     {
         //
     }
@@ -32,10 +33,13 @@ class SupplierService
 
                 $data['logo'] = $storedLogo;
             }
+            
             $supplier = DB::transaction(function () use ($data) {
                 return Supplier::create($data);
             });
-        } catch (Throwable $exception) {
+        } 
+        
+        catch (Throwable $exception) {
             $this->logoStorage->delete($storedLogo);
 
             throw $exception;
@@ -72,7 +76,9 @@ class SupplierService
 
                 return $supplier->refresh();
             });
-        } catch (Throwable $exception) {
+        }
+        
+        catch (Throwable $exception) {
             $this->logoStorage->delete($newLogo);
 
             throw $exception;
@@ -131,5 +137,39 @@ class SupplierService
         return Supplier::with([
             'products.categories',
         ])->findOrFail($id);
+    }
+
+    public function getSupplierIndexData(User $user): array
+    {
+        return [
+            'suppliers' => $this->getAllSuppliers(),
+            'unreadNotificationsCount' => $this->notificationService->getUnreadCount($user),
+        ];
+    }
+
+    public function getSupplierCreateData(User $user): array
+    {
+        return [
+            'unreadNotificationsCount' => $this->notificationService->getUnreadCount($user),
+        ];
+    }
+
+    public function getSupplierShowData(Supplier $supplier, User $user): array
+    {
+        $supplier = $this->getSupplierById($supplier->id);
+
+        return [
+            'supplier' => $supplier,
+            'products' => $supplier->products,
+            'unreadNotificationsCount' => $this->notificationService->getUnreadCount($user),
+        ];
+    }
+
+    public function getSupplierEditData(Supplier $supplier, User $user): array
+    {
+        return [
+            'supplier' => $supplier,
+            'unreadNotificationsCount' => $this->notificationService->getUnreadCount($user),
+        ];
     }
 }

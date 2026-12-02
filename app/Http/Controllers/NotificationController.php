@@ -25,19 +25,19 @@ class NotificationController extends Controller
         return view('notifications.index')->with('notifications', $notifications);
     }
 
-    public function markAsRead(Request $request, DatabaseNotification $notification): RedirectResponse
-    {
-        $this->notificationService->markAsRead($request->user(), $notification->id);
-
-        return redirect()->route('notifications.index')
-            ->with('success', 'Notification marked as Read.');
-    }
-
     public function destroy(Request $request, DatabaseNotification $notification): RedirectResponse
     {
         $this->notificationService->deleteNotification($request->user(), $notification->id);
 
         return redirect()->route('notifications.index')
             ->with('success', 'Notification deleted successfully.');
+    }
+
+    public function markAsRead(Request $request, DatabaseNotification $notification): RedirectResponse
+    {
+        $this->notificationService->markAsRead($request->user(), $notification->id);
+
+        return redirect()->route('notifications.index')
+            ->with('success', 'Notification marked as Read.');
     }
 }

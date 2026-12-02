@@ -2,13 +2,15 @@
 
 namespace App\Jobs;
 
-use App\Mail\StockMovementCreatedMail;
 use App\Models\StockMovement;
 use App\Models\User;
+use App\Mail\StockMovementCreatedMail;
 use App\Notifications\StockMovementCreatedNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 class ProcessStockMovementCreated implements ShouldQueue
 {
@@ -33,15 +35,26 @@ class ProcessStockMovementCreated implements ShouldQueue
                     (int) $stockMovement->quantity
                 )
             );
-            Mail::to($user->email)->send(
-                new StockMovementCreatedMail(
-                    (int) $stockMovement->id,
-                    $stockMovement->product->name,
-                    $stockMovement->type,
-                    (int) $stockMovement->quantity,
-                    $stockMovement->movement_date->format('Y-m-d')
-                )
-            );
+           
+            try {
+                Mail::to($user->email)->send(
+                    new StockMovementCreatedMail(
+                        (int) $stockMovement->id,
+                        $stockMovement->product->name,
+                        $stockMovement->type,
+                        (int) $stockMovement->quantity,
+                        $stockMovement->movement_date->format('Y-m-d')
+                    )
+                );
+            } 
+            
+            catch (Throwable $exception) {
+                Log::error('Stock movement creation email could not be sent.', [
+                    'user_id' => $user->id,
+                    'stock_movement_id' => $stockMovement->id,
+                    'error' => $exception->getMessage(),
+                ]);
+            }
 
         });
     }

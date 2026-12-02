@@ -19,8 +19,7 @@ class CategoryResource extends JsonResource
             'name' => $this->name,
 
             'products' => $this->whenLoaded('products',
-                fn () => ProductResource::collection($this->products)
-            ),
+                fn () => ProductResource::collection($this->products)),
 
             'created_at' => $this->created_at?->toISOString(),
             'updated_at' => $this->updated_at?->toISOString(),

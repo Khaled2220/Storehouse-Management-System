@@ -1,7 +1,5 @@
 @extends('layouts.app')
-
 @section('title', 'Product Details')
-
 @section('content')
 
     <h2>Product Details</h2>
@@ -18,31 +16,33 @@
                 <td>
                     @forelse ($product->categories as $category)
                         <span>{{ $category->name }}</span>{{ !$loop->last ? ', ' : '' }}
+
                     @empty
-                        No categories assigned
+                        No Categories Assigned
                     @endforelse
                 </td>
             </tr>
 
             @if (auth()->user()?->isAdmin())
-            <tr>
-                <th>Supplier</th>
-                <td>
-                    @if ($product->supplier)
-                        <a href="{{ route('suppliers.show', $product->supplier) }}">
-                            {{ $product->supplier->name }}
-                        </a>
-                    @else
-                        No supplier assigned
-                    @endif
-                </td>
-            </tr>
+                <tr>
+                    <th>Supplier</th>
+                    <td>
+                        @if ($product->supplier)
+                            <a href="{{ route('suppliers.show', $product->supplier) }}">
+                                {{ $product->supplier->name }}
+                            </a>
+                        
+                        @else
+                            No Supplier Assigned
+                        @endif
+                    </td>
+                </tr>
             @endif
 
             <tr>
                 <th>Description</th>
                 <td>
-                    {{ $product->description ?? 'No description available' }}
+                    {{ $product->description ?? 'No Description Available' }}
                 </td>
             </tr>
 
@@ -60,7 +60,8 @@
                 <th>Status</th>
                 <td>
                     @if ($product->status === 'expired')
-                        <span class="label label-danger">Expired</span>
+                         <span class="label label-danger">Expired</span>
+
                     @else
                         <span class="label label-success">Active</span>
                     @endif
@@ -70,7 +71,7 @@
             <tr>
                 <th>Expiry Date</th>
                 <td>
-                    {{ $product->expiry_date?->format('Y-m-d') ?? 'Not specified' }}
+                    {{ $product->expiry_date?->format('Y-m-d') ?? 'Not Specified' }}
                 </td>
             </tr>
 
@@ -78,9 +79,10 @@
                 <th>Image</th>
                 <td>
                     @if ($product->image)
-                        <img src="{{ asset('storage/' . $product->image) }}" class="product-image" alt="{{ $product->name }}" >
+                        <img src="{{ asset('storage/' . $product->image) }}" class="product-image" alt="{{ $product->name }}">
+                    
                     @else
-                        No image available
+                        No Image Available
                     @endif
                 </td>
             </tr>
@@ -94,12 +96,12 @@
         </tbody>
     </table>
 
-    <hr>
     @if (auth()->user()?->isAdmin())
-    <h3>Stock Movement History</h3>
-
+        <h3>Stock Movement History</h3>
+ 
     @if ($movements->isEmpty())
-        <p>No stock movements recorded for this product.</p>
+        <p>No Stock Movements Recorded for this Product.</p>
+        
     @else
         <table class="table table-bordered table-striped">
             <thead>
@@ -121,10 +123,9 @@
                                 <span class="label label-success">
                                     Stock In
                                 </span>
+                            
                             @else
-                                <span class="label label-danger">
-                                    Stock Out
-                                </span>
+                                <span class="label label-danger">Stock Out</span>
                             @endif
                         </td>
 
@@ -146,10 +147,11 @@
                             {{ $movement->creator?->full_name ?? 'N/A' }}
                         </td>
                     </tr>
+
                 @endforeach
             </tbody>
         </table>
-        @endif
+    @endif
     @endif
 
     <div class="action-buttons">
@@ -160,7 +162,7 @@
         @endcan
 
         @can('delete', $product)
-            <form action="{{ route('products.destroy', $product) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this product?')" >
+            <form action="{{ route('products.destroy', $product) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this product?')">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="btn delete-btn">
@@ -170,5 +172,10 @@
             </form>
         @endcan
     </div>
-@include('layouts.partials.pageproducts')
+
+    <div class="back-button">
+        <a href="{{ route('products.index') }}" class="btn back-btn">
+            Back to Products
+        </a>
+    </div>
 @endsection

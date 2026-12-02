@@ -4,8 +4,7 @@
 
     <title>@yield('title', 'Storehouse Management System')</title>
 
-    <link rel="stylesheet"
-          href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -14,7 +13,7 @@
 
 <body>
 
-    @include('layouts.partials.navigation-links')
+    @include('partials.navigation-links')
 
     <div class="container">
 
@@ -31,7 +30,9 @@
         @endif
 
         @yield('content')
+
     </div>
+
     @stack('scripts')
 
 </body>

@@ -27,7 +27,9 @@ class CheckExpiredProducts extends Command
 
         if ($updatedCount === 0) {
             $this->info('There are no expired products today.');
-        } else {
+        } 
+        
+        else {
             $this->info("Successfully updated {$updatedCount} expired products.");
         }
 

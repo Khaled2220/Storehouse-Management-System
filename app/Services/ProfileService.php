@@ -23,4 +23,9 @@ class ProfileService
     {
         return (bool) $user->delete();
     }
+
+    public function getProfilePageData(User $user): array
+    {
+        return ['user' => $user];
+    }
 }

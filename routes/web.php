@@ -30,11 +30,10 @@ Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')
     ->name('login.store');
 
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
-
 Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
     Route::resource('products', ProductController::class)
         ->middlewareFor('create', 'can:create,'.Product::class)
         ->middlewareFor('edit', 'can:update,product')
@@ -71,6 +70,13 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/stock-movements', [StockMovementController::class, 'store'])
         ->name('stock-movements.store');
+
+    Route::get('/stock-movements/{stockMovement}/edit', [StockMovementController::class, 'edit'])
+        ->name('stock-movements.edit');
+    
+    Route::put('/stock-movements/{stockMovement}', [StockMovementController::class, 'update'])
+        ->name('stock-movements.update');
+    
 
     Route::get('/profile', [ProfileController::class, 'index'])
         ->name('profile');

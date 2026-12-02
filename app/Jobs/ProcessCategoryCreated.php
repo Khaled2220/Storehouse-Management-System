@@ -2,9 +2,9 @@
 
 namespace App\Jobs;
 
-use App\Mail\CategoryCreatedMail;
 use App\Models\Category;
 use App\Models\User;
+use App\Mail\CategoryCreatedMail;
 use App\Notifications\CategoryCreatedNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -41,13 +41,12 @@ class ProcessCategoryCreated implements ShouldQueue
 
             try {
                 Mail::to($user->email)->send(
-                    new CategoryCreatedMail(
-                        $category->name,
-                        (int) $category->id
-                    )
+                    new CategoryCreatedMail($category->name,(int) $category->id)
                 );
-            } catch (Throwable $exception) {
-                Log::error('Category Create Email could not be send .', [
+            } 
+            
+            catch (Throwable $exception) {
+                Log::error('Category creation email could not be sent.', [
                     'user_id' => $user->id,
                     'category_id' => $category->id,
                     'error' => $exception->getMessage(),

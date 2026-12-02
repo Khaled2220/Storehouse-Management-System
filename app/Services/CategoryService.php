@@ -4,18 +4,12 @@ namespace App\Services;
 
 use App\Events\CategoryCreated;
 use App\Models\Category;
-use Illuminate\Database\Eloquent\Collection;
 
 class CategoryService
 {
-    public function getAllCategories(): Collection
+    public function getCategoryIndexData(): array
     {
-        return Category::all();
-    }
-
-    public function getCategoryById(int $id): Category
-    {
-        return Category::findOrFail($id);
+        return ['categories' => Category::all(),];
     }
 
     public function createCategory(array $data): Category
@@ -25,6 +19,16 @@ class CategoryService
         event(new CategoryCreated($category));
 
         return $category;
+    }
+
+    public function getCategoryEditData(Category $category): array
+    {
+        return ['category' => $category,];
+    }
+
+    public function getCategoryShowData(Category $category): array
+    {
+        return ['category' => $category->load('products'),];
     }
 
     public function updateCategory(Category $category, array $data): Category
@@ -41,10 +45,5 @@ class CategoryService
         }
 
         return (bool) $category->delete();
-    }
-
-    public function getCategoryWithProducts(Category $category): Category
-    {
-        return $category->load('products');
     }
 }

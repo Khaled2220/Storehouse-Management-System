@@ -19,12 +19,12 @@ class ProfileController extends Controller
 
     public function index(Request $request): View
     {
-        return view('profile.index')->with('user', $request->user());
+        return view('profile.index')->with($this->profileService->getProfilePageData($request->user()));
     }
 
     public function edit(Request $request): View
     {
-        return view('profile.edit')->with('user', $request->user());
+        return view('profile.edit')->with($this->profileService->getProfilePageData($request->user()));
     }
 
     public function update(UpdateProfileRequest $request): RedirectResponse

@@ -2,9 +2,9 @@
 
 namespace App\Jobs;
 
-use App\Mail\SupplierCreatedMail;
 use App\Models\Supplier;
 use App\Models\User;
+use App\Mail\SupplierCreatedMail;
 use App\Notifications\SupplierCreatedNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -34,22 +34,19 @@ class ProcessSupplierCreated implements ShouldQueue
         User::admins()->each(function (User $user) use ($supplier) {
 
             $user->notify(
-                new SupplierCreatedNotification(
-                    $supplier->name,
-                    (int) $supplier->id
-                )
+                new SupplierCreatedNotification($supplier->name, (int) $supplier->id)
             );
+
             try {
                 Mail::to($user->email)->send(
-                    new SupplierCreatedMail(
-                        $supplier->name,
-                        (int) $supplier->id
-                    )
+                    new SupplierCreatedMail($supplier->name, (int) $supplier->id)
                 );
-            } catch (Throwable $exception) {
-                Log::error('Supplier Create Email could not be send.', [
+            } 
+            
+            catch (Throwable $exception) {
+                Log::error('Supplier creation email could not be sent.', [
                     'user_id' => $user->id,
-                    'suppler_id' => $supplier->id,
+                    'supplier_id' => $supplier->id,
                     'error' => $exception->getMessage(),
                 ]);
             }

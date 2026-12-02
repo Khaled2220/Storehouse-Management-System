@@ -5,7 +5,7 @@
 <body>
     <h2>New Stock Movement Recorded</h2>
 
-    <p>A new stock movement has been recorded in the Storehouse Management System.</p>
+    <p>A New Stock Movement has been recorded in the Storehouse Management System.</p>
 
     <table border="1" cellpadding="10" cellspacing="0">
         <tr>
@@ -34,7 +34,7 @@
         </tr>
     </table>
 
-    <p>Please check the system for more details.</p>
+    <p>Please Check the system for more details.</p>
 
     <p>Storehouse Management System</p>
 </body>

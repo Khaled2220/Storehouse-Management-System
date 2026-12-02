@@ -23,11 +23,13 @@ class SupplierLogoStorage
         if (! is_file($sourcePath) || ! is_readable($sourcePath)) {
             throw new InvalidArgumentException('Invalid logo source.');
         }
+
         $extension = strtolower($extension);
 
         if (! preg_match('/^[a-z0-9]+$/', $extension)) {
             throw new InvalidArgumentException('Invalid image extension.');
         }
+        
         $logoName = Str::uuid().'.'.$extension;
 
         $stored = Storage::disk('public')->putFileAs(
@@ -49,7 +51,9 @@ class SupplierLogoStorage
             return;
         }
 
-        if (! str_starts_with($logoPath, 'suppliers/') || basename($logoPath) !== substr($logoPath, strlen('suppliers/'))) {
+        $filename = substr($logoPath, strlen('suppliers/'));
+
+        if ( ! str_starts_with($logoPath, 'suppliers/') || $filename === '' || basename($filename) !== $filename) {
             throw new InvalidArgumentException('Invalid logo path.');
         }
 

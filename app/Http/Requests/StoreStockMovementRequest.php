@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use App\Models\StockMovement;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreStockMovementRequest extends FormRequest
 {
@@ -23,8 +22,8 @@ class StoreStockMovementRequest extends FormRequest
     {
         return [
             'product_id' => ['required', 'integer', 'exists:products,id'],
-            'supplier_id' => ['required_if:type,in', 'nullable', 'integer', 'exists:suppliers,id'],
-            'type' => ['required', Rule::in(['in', 'out'])],
+            'supplier_id' => ['required_if:type,in', 'nullable', 'prohibited_unless:type,in', 'integer', 'exists:suppliers,id'],
+            'type' => ['required', 'in:in,out'],
             'quantity' => ['required', 'integer', 'min:1'],
             'movement_date' => ['required', 'date'],
             'note' => ['nullable', 'string', 'max:5000'],
@@ -32,9 +31,6 @@ class StoreStockMovementRequest extends FormRequest
         ];
     }
 
-    /**
-     * Get custom validation messages.
-     */
     public function messages(): array
     {
         return [

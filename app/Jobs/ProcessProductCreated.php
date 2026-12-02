@@ -3,9 +3,9 @@
 namespace App\Jobs;
 
 use App\Enums\UserType;
-use App\Mail\ProductCreatedMail;
 use App\Models\Product;
 use App\Models\User;
+use App\Mail\ProductCreatedMail;
 use App\Notifications\ProductCreatedNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -39,7 +39,25 @@ class ProcessProductCreated implements ShouldQueue
                     (int) $product->id
                 )
             );
+
+            try {
+                Mail::to($user->email)->send(
+                    new ProductCreatedMail(
+                        $product->name,
+                        (int) $product->id
+                    )
+                );
+            } 
+            
+            catch (Throwable $exception) {
+                Log::error('Product created email could not be sent.', [
+                    'user_id' => $user->id,
+                    'product_id' => $product->id,
+                    'error' => $exception->getMessage(),
+                ]);
+            }
         });
+
         User::where('user_type', UserType::USER->value)
             ->each(function (User $user) use ($product) {
                 $user->notify(
@@ -49,22 +67,5 @@ class ProcessProductCreated implements ShouldQueue
                     )
                 );
             });
-        User::admins()->each(function (User $user) use ($product) {
-            try {
-                Mail::to($user->email)->send(
-                    new ProductCreatedMail(
-                        $product->name,
-                        (int) $product->id
-                    )
-                );
-            } catch (Throwable $exception) {
-                Log::error('Product created email could not be sent.', [
-                    'user_id' => $user->id,
-                    'product_id' => $product->id,
-                    'error' => $exception->getMessage(),
-                ]);
-            }
-        });
-
     }
 }

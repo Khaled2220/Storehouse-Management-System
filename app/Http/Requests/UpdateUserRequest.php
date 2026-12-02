@@ -18,9 +18,9 @@ class UpdateUserRequest extends FormRequest
         $user = $this->route('user');
 
         return [
-            'full_name' => ['required', 'string', 'max:250'],
-            'email' => ['required', 'string', 'email', 'max:225', Rule::unique('users', 'email')->ignore($user)],
-            'password' => ['nullable', 'string', 'min:7'],
+            'full_name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'password' => ['nullable', 'string', 'min:8', 'max:255'],
             'user_type' => ['required', Rule::in([
                 UserType::ADMIN->value,
                 UserType::USER->value,
@@ -32,7 +32,7 @@ class UpdateUserRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.unique' => 'This Email already exists. Please Choose another Email.',
+            'email.unique' => 'This email already exists. Please choose another email.',
         ];
     }
 }

@@ -33,12 +33,10 @@ class ProductResource extends JsonResource
             ),
 
             'user' => $this->whenLoaded('user',
-                fn () => new UserResource($this->user)
-            ),
+                fn () => new UserResource($this->user)),
 
             'supplier' => $this->whenLoaded('supplier',
-                fn () => new SupplierResource($this->supplier)
-            ),
+                fn () => new SupplierResource($this->supplier)),
         ];
     }
 }

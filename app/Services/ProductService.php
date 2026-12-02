@@ -15,7 +15,7 @@ use Throwable;
 
 class ProductService
 {
-    public function __construct(private ProductImageStorage $imageStorage)
+    public function __construct(private ProductImageStorage $imageStorage, private NotificationService $notificationService, private StockMovementService $stockMovementService)
     {
         //
     }
@@ -40,7 +40,9 @@ class ProductService
 
                 return $product;
             });
-        } catch (Throwable $exception) {
+        } 
+
+        catch (Throwable $exception) {
             if ($newImage !== null) {
                 $this->imageStorage->delete($newImage);
             }
@@ -81,7 +83,9 @@ class ProductService
 
                 return $product->refresh();
             });
-        } catch (Throwable $exception) {
+        } 
+        
+        catch (Throwable $exception) {
             if ($newImage !== null) {
                 $this->imageStorage->delete($newImage);
             }
@@ -111,11 +115,6 @@ class ProductService
         }
 
         return $deleted;
-    }
-
-    public function getAllProducts(): LengthAwarePaginator
-    {
-        return $this->getProducts();
     }
 
     public function getProducts(?int $categoryId = null): LengthAwarePaginator
@@ -157,5 +156,45 @@ class ProductService
     public function getProductWithRelations(Product $product): Product
     {
         return $product->load(['categories', 'user', 'supplier']);
+    }
+
+    public function getProductIndexData(mixed $categoryId, User $user): array
+    {
+        $categoryId = filter_var($categoryId, FILTER_VALIDATE_INT);
+
+        return [
+            'products' => $this->getProducts($categoryId === false ? null : $categoryId),
+            'unreadNotificationsCount' => $this->notificationService->getUnreadCount($user),
+        ];
+    }
+
+    public function getProductCreateData(User $user): array
+    {
+        return [
+            'categories' => $this->getCategories(),
+            'suppliers' => $this->getSuppliers(),
+            'unreadNotificationsCount' => $this->notificationService->getUnreadCount($user),
+        ];
+    }
+
+    public function getProductShowData(Product $product, User $user): array
+    {
+        $product = $this->getProductWithRelations($product);
+
+        return [
+            'product' => $product,
+            'movements' => $this->stockMovementService->getProductMovements($product->id),
+            'unreadNotificationsCount' => $this->notificationService->getUnreadCount($user),
+        ];
+    }
+
+    public function getProductEditData(Product $product, User $user): array
+    {
+        return [
+            'product' => $this->getProductWithRelations($product),
+            'categories' => $this->getCategories(),
+            'suppliers' => $this->getSuppliers(),
+            'unreadNotificationsCount' => $this->notificationService->getUnreadCount($user),
+        ];
     }
 }

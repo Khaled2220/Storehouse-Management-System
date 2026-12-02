@@ -20,7 +20,7 @@ class StockMovementPolicy
      */
     public function view(User $user, StockMovement $stockMovement): bool
     {
-        return $user->isAmin();
+        return $user->isAdmin();
     }
 
     /**
@@ -36,29 +36,13 @@ class StockMovementPolicy
      */
     public function update(User $user, StockMovement $stockMovement): bool
     {
-        return false;
+        return $user->isAdmin();
     }
 
     /**
      * Determine whether the user can delete the model.
      */
     public function delete(User $user, StockMovement $stockMovement): bool
-    {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, StockMovement $stockMovement): bool
-    {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, StockMovement $stockMovement): bool
     {
         return false;
     }

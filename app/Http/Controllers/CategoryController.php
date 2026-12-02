@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Http\Requests\StoreCategoryRequest;
 use App\Http\Requests\UpdateCategoryRequest;
-use App\Models\Category;
 use App\Services\CategoryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
@@ -18,9 +18,7 @@ class CategoryController extends Controller
 
     public function index(): View
     {
-        $categories = $this->categoryService->getAllCategories();
-
-        return view('categories.index')->with(['categories' => $categories]);
+        return view('categories.index', $this->categoryService->getCategoryIndexData());
     }
 
     public function create(): View
@@ -38,17 +36,14 @@ class CategoryController extends Controller
 
     public function show(Category $category): View
     {
-        $category = $this->categoryService->getCategoryWithProducts($category);
-
-        return view('categories.show')->with([
-            'category' => $category,
-            'products' => $category->products,
-        ]);
+        return view(
+            'categories.show', $this->categoryService->getCategoryShowData($category)
+        );
     }
 
     public function edit(Category $category): View
     {
-        return view('categories.edit')->with(['category' => $category]);
+        return view('categories.edit', $this->categoryService->getCategoryEditData($category));
     }
 
     public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse

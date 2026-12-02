@@ -39,9 +39,7 @@ class UserController extends Controller
      */
     public function store(StoreUserRequest $request): RedirectResponse
     {
-        $validated = $request->validated();
-
-        $this->userService->createUser($validated);
+        $this->userService->createUser($request->validated());
 
         return redirect()->route('users.index')
             ->with('success', 'User Added Successfully');
@@ -52,7 +50,7 @@ class UserController extends Controller
      */
     public function show(User $user): View
     {
-        return view('users.show')->with('user', $user);
+        return view('users.show')->with($this->userService->getUserPageData($user));
     }
 
     /**
@@ -60,7 +58,7 @@ class UserController extends Controller
      */
     public function edit(User $user): View
     {
-        return view('users.edit')->with('user', $user);
+        return view('users.edit')->with($this->userService->getUserPageData($user));
     }
 
     /**
@@ -68,9 +66,7 @@ class UserController extends Controller
      */
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
-        $validated = $request->validated();
-
-        $this->userService->updateUser($user, $validated);
+        $this->userService->updateUser($user, $request->validated());
 
         return redirect()->route('users.index')
             ->with('success', 'User Updated Successfully');

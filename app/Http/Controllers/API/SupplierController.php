@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Models\Supplier;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSupplierRequest;
 use App\Http\Requests\UpdateSupplierRequest;
 use App\Http\Resources\SupplierResource;
-use App\Models\Supplier;
 use App\Services\SupplierService;
 use Illuminate\Http\JsonResponse;
 
@@ -37,6 +37,8 @@ class SupplierController extends Controller
      */
     public function show(Supplier $supplier): JsonResponse
     {
+        $supplier = $this->supplierService->getSupplierById($supplier->id);
+
         return (new SupplierResource($supplier))
             ->additional([
                 'status' => true,

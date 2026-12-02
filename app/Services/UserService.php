@@ -22,6 +22,7 @@ class UserService
         if (blank($data['password'] ?? null)) {
             unset($data['password']);
         }
+        
         $user->update($data);
 
         return $user->refresh();
@@ -30,5 +31,10 @@ class UserService
     public function deleteUser(User $user): bool
     {
         return (bool) $user->delete();
+    }
+
+    public function getUserPageData(User $user): array
+    {
+        return ['user' => $user];
     }
 }

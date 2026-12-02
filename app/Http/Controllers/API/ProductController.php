@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\API;
 
+use App\Models\Product;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Http\Resources\ProductResource;
-use App\Models\Product;
 use App\Services\ProductService;
 use Illuminate\Http\JsonResponse;
 
@@ -22,7 +22,7 @@ class ProductController extends Controller
      */
     public function index(): JsonResponse
     {
-        $products = $this->productService->getAllProducts();
+        $products = $this->productService->getProducts();
 
         return ProductResource::collection($products)
             ->additional([
@@ -37,13 +37,9 @@ class ProductController extends Controller
      */
     public function store(StoreProductRequest $request): JsonResponse
     {
-        $validated = $request->validated();
-
-        $image = $request->file('image');
-
         $product = $this->productService->createProduct(
-            $validated,
-            $image,
+            $request->validated(),
+            $request->file('image'),
             $request->user(),
         );
 
@@ -76,14 +72,10 @@ class ProductController extends Controller
      */
     public function update(UpdateProductRequest $request, Product $product): JsonResponse
     {
-        $validated = $request->validated();
-
-        $image = $request->file('image');
-
         $updatedProduct = $this->productService->updateProduct(
             $product,
-            $validated,
-            $image
+            $request->validated(),
+            $request->file('image'),
         );
 
         return (new ProductResource($updatedProduct))

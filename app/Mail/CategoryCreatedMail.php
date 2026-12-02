@@ -27,7 +27,7 @@ class CategoryCreatedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Category Created ',
+            subject: 'New Category Created',
         );
     }
 

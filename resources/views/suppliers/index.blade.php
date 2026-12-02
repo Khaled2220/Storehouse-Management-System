@@ -1,17 +1,16 @@
 @extends('layouts.app')
-
 @section('title', 'Suppliers List')
-
 @section('content')
 
-    <h2>Suppliers List</h2>
-
     @can('create', \App\Models\Supplier::class)
+
+        <h2>Suppliers List</h2>
+        
         <a href="{{ route('suppliers.create') }}" class="btn add-product-btn">
             Add New Supplier
         </a>
     @endcan
-
+    
     <br><br>
 
     @if (session('success'))
@@ -20,11 +19,7 @@
         </div>
     @endif
 
-    @if (session('error'))
-        <div class="alert alert-danger">
-            {{ session('error') }}
-        </div>
-    @endif
+    @include('partials.validation-errors')
 
     <table class="table table-bordered table-striped">
         <thead>
@@ -43,10 +38,8 @@
                 <tr>
                     <td>
                         @if ($supplier->logo)
-                            <img src="{{ asset('storage/' . $supplier->logo) }}" alt="{{ $supplier->name }} Logo" width="60"
-                                height="60"
-                                style="object-fit: contain;"
-                            >
+                            <img src="{{ asset('storage/'.$supplier->logo) }}"  alt="{{ $supplier->name }} Logo" width="60" height="60" style="object-fit: contain;">
+    
                         @else
                             No Logo
                         @endif
@@ -54,47 +47,31 @@
 
                     <td>{{ $supplier->name }}</td>
 
-                    <td>{{ $supplier->contact_email ?? 'Not specified' }}</td>
+                    <td>{{ $supplier->contact_email ?? 'Not Specified' }}</td>
 
-                    <td>{{ $supplier->phone ?? 'Not specified' }}</td>
+                    <td>{{ $supplier->phone ?? 'Not Specified' }}</td>
 
                     <td>{{ $supplier->products_count }}</td>
 
                     <td>
-                        <a href="{{ route('suppliers.show', $supplier) }}" class="btn show-detail-btn">
-                            Show Detail
-                        </a>
-
-                        @can('update', $supplier)
-                            <a href="{{ route('suppliers.edit', $supplier) }}" class="btn edit-btn">
-                                Edit
-                            </a>
-                        @endcan
-
-                        @can('delete', $supplier)
-                            <form action="{{ route('suppliers.destroy', $supplier) }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this supplier?');" >
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger">
-                                        <span class="glyphicon glyphicon-trash"></span>
-                                        Delete
-                                    </button>
-                            </form>
-                        @endcan
+                        <button type="button" class="btn show-detail-btn" onclick="window.location.href='{{ route('suppliers.show', $supplier) }}'">
+                            Show Details
+                        </button>
                     </td>
                 </tr>
+            
             @empty
                 <tr>
                     <td colspan="6" class="text-center">
-                        No suppliers found.
+                        No Suppliers Found.
                     </td>
                 </tr>
+                
             @endforelse
         </tbody>
     </table>
 
     @if (method_exists($suppliers, 'links'))
-        {{ $suppliers->links() }}
+        {{ $suppliers->withQueryString()->links() }}
     @endif
-    @include('layouts.partials.body')
 @endsection

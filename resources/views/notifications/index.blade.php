@@ -1,18 +1,12 @@
 @extends('layouts.app')
-
 @section('title', 'My Notifications')
-
 @section('content')
 
     <h1>My Notifications</h1>
 
     @forelse ($notifications as $notification)
-
         <div class="notification {{ $notification->read_at ? 'read' : 'unread' }}">
-
-            <h3>
-                {{ $notification->data['message'] ?? 'New notification' }}
-            </h3>
+            <h3>{{ $notification->data['message'] ?? 'New notification' }}</h3>
 
             @if (isset($notification->data['product_name']))
                 <p>
@@ -45,9 +39,9 @@
 
             @if (isset($notification->data['supplier_name']))
                 <p>
-                    <strong>Supplier:</strong>
-                    {{ $notification->data['supplier_name'] }}
-                </p>
+                   <strong>Supplier:</strong>
+                   {{ $notification->data['supplier_name'] }}
+                 </p>
             @endif
 
             @if (isset($notification->data['supplier_id']))
@@ -91,50 +85,42 @@
             </p>
 
             <p>
-                <strong>Status:</strong>
-                {{ $notification->read_at ? 'Read' : 'Unread' }}
+                <strong>Status:</strong>                
+                 {{ $notification->read_at ? 'Read' : 'Unread' }}
             </p>
 
             <div class="notification-actions">
-
                 @unless ($notification->read_at)
-                    <form method="POST"
-                          action="{{ route('notifications.read', $notification) }}">
+                
+                <form method="POST" action="{{ route('notifications.read', $notification) }}">
+                    @csrf
+                    @method('PATCH')
 
-                        @csrf
-                        @method('PATCH')
-
-                        <button type="submit" class="mark-read-button">
-                            Mark as read
-                        </button>
-                    </form>
+                    <button type="submit" class="mark-read-button">
+                        Mark as Read
+                    </button>
+                </form>
                 @endunless
 
-                <form action="{{ route('notifications.destroy', $notification) }}" method="POST"
-                    onsubmit="return confirm('Are you sure you want to delete this notification?');">
-
+                <form action="{{ route('notifications.destroy', $notification) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this notification?');">
                     @csrf
                     @method('DELETE')
+                    
                     <button type="submit" class="btn delete-btn">
                         <span class="glyphicon glyphicon-trash"></span>
                         Delete
                     </button>
                 </form>
-
             </div>
         </div>
 
     @empty
-
         <div class="alert alert-info">
-            You have no notifications.
+            You have no Notifications.
         </div>
-
     @endforelse
 
     <div class="mt-3">
         {{ $notifications->links() }}
     </div>
-    
-@include('layouts.partials.body')
 @endsection

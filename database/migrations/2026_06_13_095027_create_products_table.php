@@ -18,9 +18,6 @@ return new class extends Migration
             $table->integer('quantity')->default(1);
             $table->float('price')->default(1);
             $table->string('image')->nullable();
-            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
-            $table->string('status')->default('active');
-            $table->date('expiry_date')->nullable();
             $table->timestamps();
         });
     }

@@ -21,50 +21,13 @@
     margin-bottom: 30px;
 }
 
-.show-detail-btn,
-.action-buttons .btn,
-.back-button .btn {
-    background-color: DimGrey;
-    color: white !important;
-    border: none;
-    border-radius: 4px;
-    text-decoration: none;
-}
-
-.show-detail-btn:hover,
-.action-buttons .btn:hover,
-.back-button .btn:hover {
-    background-color: #555555;
-    color: white !important;
-    text-decoration: none;
-}
-
-.add-product-btn {
-    background-color: #5cb85c;
-    border-color: #4cae4c;
-    color: white !important;
-}
-
-.add-product-btn:hover {
-    background-color: #449d44;
-    border-color: #398439;
-    color: white !important;
-}
-
-
-/* Categories Index */
-
-.category-form {
-    max-width: 600px;
+h2 {
+    margin-bottom: 25px;
 }
 
 .form-control {
     width: 100%;
     max-width: 600px;
-}
-
-h2 {
-    margin-bottom: 25px;
 }
 
 .table {
@@ -77,12 +40,17 @@ h2 {
     vertical-align: middle !important;
 }
 
+.alert {
+    margin-top: 15px;
+}
+
 .action-buttons {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+    margin-top: 20px;
 }
 
 .action-buttons .btn,
@@ -99,62 +67,49 @@ h2 {
     text-decoration: none;
 }
 
-.show-products-btn,
-.back-btn {
-    background-color: DimGrey;
-    color: white !important;
+.action-buttons form {
+    display: inline-block;
+    margin: 0;
 }
 
-.show-products-btn:hover,
-.back-btn:hover {
-    background-color: #555555;
-    color: white !important;
-}
-
-.edit-btn {
-    background-color: #f0ad4e;
-    color: white !important;
-}
-
-.edit-btn:hover {
-    background-color: #ec971f;
-    color: white !important;
-}
-
-.delete-btn {
-    background-color: #d9534f;
-    color: white !important;
-}
-
-.delete-btn:hover {
-    background-color: #c9302c;
-    color: white !important;
-}
-
-.add-btn {
-    background-color: #5cb85c;
-    color: white !important;
-}
-
-.add-btn:hover {
-    background-color: #449d44;
-    color: white !important;
-}
-
-.alert {
-    margin-top: 15px;
-}
-
-.back-button {
-    margin-top: 20px;
+.action-buttons .btn {
+    width: 100px;
+    height: 40px;
 }
 
 .add-button {
     margin-bottom: 20px;
 }
 
+.back-button {
+    margin-top: 20px;
+}
 
-/* Register  */
+.back-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.back-buttons .back-btn {
+    width: 170px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.category-form {
+    max-width: 600px;
+}
 
 .register-page {
     min-height: calc(100vh - 50px);
@@ -203,9 +158,6 @@ h2 {
     background-color: #083b5e;
     color: white;
 }
-
-
-/* Login  */
 
 .login-page {
     min-height: calc(100vh - 50px);
@@ -267,57 +219,10 @@ h2 {
     font-weight: bold;
 }
 
-
-/* Category create  */
-
-.save-btn {
-    background-color: #5cb85c;
-    color: white;
-    border: none;
-}
-
-.save-btn:hover,
-.save-btn:focus {
-    background-color: #449d44;
-    color: white;
-}
-
-.action-buttons {
-    margin-top: 20px;
-}
-
-.back-button {
-    margin-top: 15px;
-}
-
-
-/* Category edit */
-
-.update-btn {
-    background-color: #5cb85c;
-    color: white;
-    border: none;
-}
-
-.update-btn:hover,
-.update-btn:focus {
-    background-color: #449d44;
-    color: white;
-}
-
-/* Category Show */
-.product-image {
-    width: 70px;
-    height: 70px;
-    object-fit: cover;
-}
-
-/* Product create  */
 .product-form {
     max-width: 600px;
 }
 
-/* Product edit  */
 .current-image {
     max-width: 250px;
     height: auto;
@@ -325,24 +230,18 @@ h2 {
     margin-top: 10px;
 }
 
-/* Product Show */
-.product-details th {
-    width: 180px;
-}
-
 .product-image {
     max-width: 250px;
     height: auto;
     border-radius: 6px;
     margin-top: 10px;
+    object-fit: cover;
 }
 
-.action-buttons form {
-    display: inline-block;
-    margin: 0;
+.product-details th {
+    width: 180px;
 }
 
-/* Notifications  */
 .notification {
     background: white;
     border: 1px solid #ddd;
@@ -384,64 +283,12 @@ h2 {
 }
 
 .mark-read-button {
-    background: #5cb85c;
-    color: white;
     border: none;
     border-radius: 4px;
     padding: 10px 15px;
     cursor: pointer;
 }
 
-.mark-read-button:hover {
-    background: #449d44;
-    color: white;
-}
-
-.notification-actions .btn-danger {
-    background-color: #d9534f;
-    border-color: #d43f3a;
-    color: white;
-}
-
-.notification-actions .btn-danger:hover,
-.notification-actions .btn-danger:focus {
-    background-color: #c9302c;
-    border-color: #ac2925;
-    color: white;
-}
-
-.back-buttons {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 20px;
-    margin-bottom: 25px;
-}
-
-.back-buttons .back-btn {
-    width: 170px;
-    height: 40px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    font-size: 14px;
-    background-color: DimGrey;
-    color: white !important;
-    border: none;
-    border-radius: 4px;
-    text-decoration: none;
-}
-
-.back-buttons .back-btn:hover,
-.back-buttons .back-btn:focus {
-    background-color: #555;
-    color: white !important;
-    text-decoration: none;
-}
-
-/* Profile Index */
 .profile-container {
     max-width: 600px;
     margin: 50px auto;
@@ -466,56 +313,10 @@ h2 {
     color: #555;
 }
 
-.profile-back-button {
-    background-color: DimGrey;
-    color: white !important;
-    margin-top: 20px;
-    width: 120px;
-    height: 40px;
-    border: none;
-}
-
-.profile-back-button:hover,
-.profile-back-button:focus {
-    color: white !important;
-    background-color: #444;
-}
-
-.edit-button {
-    background-color: #f0ad4e;
-    color: white !important;
-    margin-top: 20px;
-    width: 170px;
-    height: 40px;
-    border: none;
-}
-
-.edit-button:hover,
-.edit-button:focus {
-    background-color: #ec971f;
-    color: white !important;
-}
-
-.delete-button {
-    background-color: #d9534f;
-    color: white;
-    width: 170px;
-    height: 40px;
-    margin-top: 10px;
-    border: none;
-}
-
-.delete-button:hover,
-.delete-button:focus {
-    background-color: #c9302c;
-    color: white;
-}
-
 .delete-form {
     margin-top: 25px;
 }
 
-/* Profile edit */
 .form-container {
     max-width: 600px;
     margin: 30px auto;
@@ -525,34 +326,6 @@ h2 {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-.btn-update {
-    background-color: #f0ad4e;
-    color: white;
-    width: 170px;
-    height: 40px;
-    border: none;
-}
-
-.btn-update:hover,
-.btn-update:focus {
-    background-color: #ec971f;
-    color: white;
-}
-
-.btn-back {
-    background-color: DimGrey;
-    color: white !important;
-    width: 120px;
-    height: 40px;
-    border: none;
-}
-
-.btn-back:hover,
-.btn-back:focus {
-    background-color: #444;
-    color: white !important;
-}
-
 .form-actions {
     display: flex;
     gap: 10px;
@@ -560,47 +333,6 @@ h2 {
     margin-top: 20px;
 }
 
-/* Users index  */
-.action-buttons form {
-    display: inline-block;
-    margin: 0;
-}
-
-.action-buttons .btn {
-    width: 100px;
-    height: 40px;
-}
-
-/* User create  */
-.btn-add {
-    background-color: #5cb85c;
-    color: white;
-    width: 170px;
-    height: 40px;
-    border: none;
-}
-
-.btn-add:hover,
-.btn-add:focus {
-    background-color: #449d44;
-    color: white;
-}
-
-.form-actions .btn-back {
-    background-color: DimGrey;
-    color: white !important;
-    width: 120px;
-    height: 40px;
-    border: none;
-}
-
-.form-actions .btn-back:hover,
-.form-actions .btn-back:focus {
-    background-color: #444;
-    color: white !important;
-}
-
-/* User Show  */
 .details {
     width: 60%;
     margin: 30px auto;
@@ -611,7 +343,48 @@ h2 {
     width: 30%;
 }
 
+.show-detail-btn,
+.show-products-btn,
+.back-btn,
+.btn-back,
+.back-button .btn,
+.profile-back-button {
+    background-color: DimGrey;
+    color: white !important;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.show-detail-btn:hover,
+.show-products-btn:hover,
+.back-btn:hover,
+.btn-back:hover,
+.back-button .btn:hover,
+.profile-back-button:hover {
+    background-color: #555555;
+    color: white !important;
+    text-decoration: none;
+}
+
+.profile-back-button,
 .btn-back {
+    width: 120px;
+    height: 40px;
+}
+
+.profile-back-button {
+    margin-top: 20px;
+}
+
+.back-buttons .back-btn:hover,
+.back-buttons .back-btn:focus {
+    background-color: #555;
+    color: white !important;
+    text-decoration: none;
+}
+
+.form-actions .btn-back {
     background-color: DimGrey;
     color: white !important;
     width: 120px;
@@ -619,34 +392,72 @@ h2 {
     border: none;
 }
 
-.btn-back:hover,
-.btn-back:focus {
-    background-color: #444;
+.save-btn,
+.add-btn,
+.add-button .btn,
+.add-product-btn,
+.btn-add,
+.btn-success,
+.mark-read-button {
+    background-color: #198754 !important;
+    border-color: #198754 !important;
     color: white !important;
 }
 
-/* User edit  */
-.btn-update {
-    background-color: #f0ad4e;
+.save-btn:hover,
+.save-btn:focus,
+.add-btn:hover,
+.add-button .btn:hover,
+.add-product-btn:hover,
+.btn-add:hover,
+.btn-add:focus,
+.btn-success:hover,
+.btn-success:focus,
+.mark-read-button:hover {
+    background-color: #157347 !important;
+    border-color: #146c43 !important;
     color: white !important;
-    width: 170px;
-    height: 40px;
-    border: none;
 }
+
+.edit-btn,
+.edit-button,
+.update-btn,
+.btn-update {
+    background-color: #ffc107 !important;
+    border-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+.edit-btn:hover,
+.edit-btn:focus,
+.edit-button:hover,
+.edit-button:focus,
+.update-btn:hover,
+.update-btn:focus,
 .btn-update:hover,
 .btn-update:focus {
-    background-color: #ec971f;
+    background-color: #e0a800 !important;
+    border-color: #d39e00 !important;
+    color: #212529 !important;
+}
+
+.delete-btn,
+.delete-button,
+.btn-danger {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
     color: white !important;
 }
 
-.action-buttons .delete-btn,
-.action-buttons form .delete-btn {
-    background-color: #d9534f !important;
-    border-color: #d43f3a !important;
+.delete-btn:hover,
+.delete-btn:focus,
+.delete-button:hover,
+.delete-button:focus,
+.btn-danger:hover,
+.btn-danger:focus {
+    background-color: #bb2d3b !important;
+    border-color: #b02a37 !important;
     color: white !important;
 }
 
-.action-buttons .delete-btn:hover {
-    background-color: #c9302c !important;
-    color: white !important;
-}
+/* npm run build */

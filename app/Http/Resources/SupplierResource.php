@@ -23,8 +23,7 @@ class SupplierResource extends JsonResource
             'logo' => $this->logo,
 
             'products' => $this->whenLoaded('products',
-                fn () => ProductResource::collection($this->products)
-            ),
+                fn () => ProductResource::collection($this->products)),
         ];
     }
 }

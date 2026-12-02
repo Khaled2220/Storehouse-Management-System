@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreSupplierRequest;
 use App\Http\Requests\UpdateSupplierRequest;
 use App\Models\Supplier;
-use App\Services\NotificationService;
 use App\Services\SupplierService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,7 +12,7 @@ use Illuminate\View\View;
 
 class SupplierController extends Controller
 {
-    public function __construct(private SupplierService $supplierService, private NotificationService $notificationService)
+    public function __construct(private SupplierService $supplierService)
     {
         //
     }
@@ -23,14 +22,7 @@ class SupplierController extends Controller
      */
     public function index(Request $request): View
     {
-        $suppliers = $this->supplierService->getAllSuppliers();
-
-        $unreadNotificationsCount = $this->getUnreadNotificationsCount($request);
-
-        return view('suppliers.index')->with([
-            'suppliers' => $suppliers,
-            'unreadNotificationsCount' => $unreadNotificationsCount,
-        ]);
+        return view('suppliers.index')->with($this->supplierService->getSupplierIndexData($request->user()));
     }
 
     /**
@@ -38,9 +30,7 @@ class SupplierController extends Controller
      */
     public function create(Request $request): View
     {
-        $unreadNotificationsCount = $this->getUnreadNotificationsCount($request);
-
-        return view('suppliers.create')->with(['unreadNotificationsCount' => $unreadNotificationsCount]);
+        return view('suppliers.create')->with($this->supplierService->getSupplierCreateData($request->user()));
     }
 
     /**
@@ -62,15 +52,10 @@ class SupplierController extends Controller
      */
     public function show(Request $request, Supplier $supplier): View
     {
-        $supplier = $this->supplierService->getSupplierById($supplier->id);
-
-        $unreadNotificationsCount = $this->getUnreadNotificationsCount($request);
-
-        return view('suppliers.show')->with([
-            'supplier' => $supplier,
-            'products' => $supplier->products,
-            'unreadNotificationsCount' => $unreadNotificationsCount,
-        ]);
+        return view('suppliers.show')->with($this->supplierService->getSupplierShowData(
+            $supplier, 
+            $request->user())
+        );
     }
 
     /**
@@ -78,12 +63,9 @@ class SupplierController extends Controller
      */
     public function edit(Request $request, Supplier $supplier): View
     {
-        $unreadNotificationsCount = $this->getUnreadNotificationsCount($request);
-
-        return view('suppliers.edit')->with([
-            'supplier' => $supplier,
-            'unreadNotificationsCount' => $unreadNotificationsCount,
-        ]);
+        return view('suppliers.edit')->with($this->supplierService->getSupplierEditData(
+            $supplier, $request->user()
+        ));
     }
 
     /**
@@ -118,13 +100,5 @@ class SupplierController extends Controller
 
         return redirect()->route('suppliers.index')
             ->with('success', 'Supplier Deleted Successfully');
-    }
-
-    /**
-     * Get unread notifications count for the authenticated user.
-     */
-    private function getUnreadNotificationsCount(Request $request): int
-    {
-        return $this->notificationService->getUnreadCount($request->user());
     }
 }
