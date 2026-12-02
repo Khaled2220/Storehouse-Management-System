@@ -2,15 +2,15 @@
 
 namespace App\Services;
 
+use App\Events\StockMovementCreated;
 use App\Models\Product;
 use App\Models\StockMovement;
 use App\Models\Supplier;
 use App\Models\User;
-use App\Events\StockMovementCreated;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
-use InvalidArgumentException;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 class StockMovementService
@@ -26,15 +26,17 @@ class StockMovementService
         $quantityValue = $data['quantity'] ?? null;
 
         if (! in_array($type, ['in', 'out'], true)) {
-            throw new InvalidArgumentException('Invalid movement type.');
+            throw ValidationException::withMessages([
+                'type' => 'Invalid movement type.',
+            ]);
         }
 
         $validQuantity = is_int($quantityValue) || (is_string($quantityValue) && ctype_digit($quantityValue));
 
         if (! $validQuantity || (int) $quantityValue <= 0) {
-            throw new InvalidArgumentException(
-                'Quantity must be a positive whole number.'
-            );
+            throw ValidationException::withMessages([
+                'quantity' => 'Quantity must be a positive whole number.',
+            ]);
         }
 
         $quantity = (int) $quantityValue;
@@ -46,9 +48,9 @@ class StockMovementService
             $validSupplierId = is_int($supplierIdValue) || (is_string($supplierIdValue) && ctype_digit($supplierIdValue));
 
             if (! $validSupplierId || (int) $supplierIdValue <= 0) {
-                throw new InvalidArgumentException(
-                    'A valid supplier is required for stock in movements.'
-                );
+                throw ValidationException::withMessages([
+                    'supplier_id' => 'A valid supplier is required for stock in movements.',
+                ]);
             }
 
             $supplierId = (int) $supplierIdValue;
@@ -86,9 +88,9 @@ class StockMovementService
                 
                 else {
                     if ($product->quantity < $quantity) {
-                        throw new InvalidArgumentException(
-                            'Insufficient stock quantity.'
-                        );
+                        throw ValidationException::withMessages([
+                            'quantity' => 'Insufficient stock quantity.',
+                        ]);
                     }
 
                     $product->quantity -= $quantity;
@@ -110,7 +112,9 @@ class StockMovementService
         } 
         
         catch (Throwable $exception) {
-            $this->attachmentStorage->delete($storedAttachment);
+            if ($storedAttachment !== null) {
+                $this->attachmentStorage->delete($storedAttachment);
+            }
 
             throw $exception;
         }
@@ -126,21 +130,23 @@ class StockMovementService
         return $movement;
     }
 
-    public function updateMovement(StockMovement $movement, array $data, ?UploadedFile $attachment = null): StockMovement 
+    public function updateMovement( StockMovement $movement, array $data, ?UploadedFile $attachment = null): StockMovement 
     {
         $type = $data['type'] ?? null;
         $quantityValue = $data['quantity'] ?? null;
 
         if (! in_array($type, ['in', 'out'], true)) {
-            throw new InvalidArgumentException('Invalid movement type.');
+            throw ValidationException::withMessages([
+                'type' => 'Invalid movement type.',
+            ]);
         }
 
         $validQuantity = is_int($quantityValue) || (is_string($quantityValue) && ctype_digit($quantityValue));
 
         if (! $validQuantity || (int) $quantityValue <= 0) {
-            throw new InvalidArgumentException(
-                'Quantity must be a positive whole number.'
-            );
+            throw ValidationException::withMessages([
+                'quantity' => 'Quantity must be a positive whole number.',
+            ]);
         }
 
         $quantity = (int) $quantityValue;
@@ -152,9 +158,9 @@ class StockMovementService
             $validSupplierId = is_int($supplierIdValue) || (is_string($supplierIdValue) && ctype_digit($supplierIdValue));
 
             if (! $validSupplierId || (int) $supplierIdValue <= 0) {
-                throw new InvalidArgumentException(
-                    'A valid supplier is required for stock in movements.'
-                );
+                throw ValidationException::withMessages([
+                    'supplier_id' => 'A valid supplier is required for stock in movements.',
+                ]);
             }
 
             $supplierId = (int) $supplierIdValue;
@@ -196,14 +202,18 @@ class StockMovementService
                     ->get()
                     ->keyBy('id');
 
-                $oldProduct = $products->get( (int) $currentMovement->product_id );
+                $oldProduct = $products->get(
+                    (int) $currentMovement->product_id
+                );
 
-                $newProduct = $products->get( (int) $data['product_id'] );
+                $newProduct = $products->get(
+                    (int) $data['product_id']
+                );
 
                 if (! $oldProduct || ! $newProduct) {
-                    throw new InvalidArgumentException(
-                        'The selected product does not exist.'
-                    );
+                    throw ValidationException::withMessages([
+                        'product_id' => 'The selected product does not exist.',
+                    ]);
                 }
 
                 if ($supplierId !== null) {
@@ -212,9 +222,9 @@ class StockMovementService
 
                 if ($currentMovement->type === 'in') {
                     if ($oldProduct->quantity < $currentMovement->quantity) {
-                        throw new InvalidArgumentException(
-                            'This movement cannot be edited because the current stock is insufficient to reverse it.'
-                        );
+                        throw ValidationException::withMessages([
+                            'quantity' => 'This movement cannot be edited because the current stock is insufficient to reverse it.',
+                        ]);
                     }
 
                     $oldProduct->quantity -= $currentMovement->quantity;
@@ -230,9 +240,9 @@ class StockMovementService
                 
                 else {
                     if ($newProduct->quantity < $quantity) {
-                        throw new InvalidArgumentException(
-                            'Insufficient stock quantity.'
-                        );
+                        throw ValidationException::withMessages([
+                            'quantity' => 'Insufficient stock quantity.',
+                        ]);
                     }
 
                     $newProduct->quantity -= $quantity;
@@ -265,7 +275,9 @@ class StockMovementService
         } 
         
         catch (Throwable $exception) {
-            $this->attachmentStorage->delete($newAttachment);
+            if ($newAttachment !== null) {
+                $this->attachmentStorage->delete($newAttachment);
+            }
 
             throw $exception;
         }
@@ -277,7 +289,7 @@ class StockMovementService
         return $updatedMovement;
     }
 
-    public function getAllMovements(array $filters = []): LengthAwarePaginator
+    public function getAllMovements(array $filters = []): LengthAwarePaginator 
     {
         return StockMovement::with([
             'product',
@@ -294,7 +306,7 @@ class StockMovementService
             )
             ->when(
                 $filters['date_from'] ?? null,
-                fn ($query, $date) => $query->whereDate( 'movement_date', '>=', $date)
+                fn ($query, $date) => $query->whereDate('movement_date', '>=', $date)
             )
             ->when(
                 $filters['date_to'] ?? null,
@@ -306,7 +318,7 @@ class StockMovementService
             ->withQueryString();
     }
 
-    public function getProductMovements(int $productId): LengthAwarePaginator
+    public function getProductMovements(int $productId): LengthAwarePaginator 
     {
         return StockMovement::with([
             'supplier',
@@ -331,5 +343,15 @@ class StockMovementService
                 ->get(['id', 'name']),
         ];
     }
-}
 
+    public function getMovementEditData(StockMovement $movement): array
+    {
+        return [
+            'movement' => $movement->load([
+                'product',
+                'supplier',
+                'creator',
+            ]), ...$this->getMovementFormOptions(),
+        ];
+    }
+}

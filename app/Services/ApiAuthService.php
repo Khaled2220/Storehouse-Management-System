@@ -19,15 +19,20 @@ class ApiAuthService
         return $this->formatAuthResponse($user);
     }
 
-    public function login(array $data): ?array
+    public function login(array $data): array
     {
         $user = User::where('email', $data['email'])->first();
 
         if (! $user || ! Hash::check($data['password'], $user->password)) {
-            return null;
+            return [
+                'status' => false ,
+                'message' => 'Invalid email or password.',
+                'http_status' => 401 ,
+            ];
         }
 
-        return $this->formatAuthResponse($user);
+        return ['status' => true, ...$this->formatAuthResponse($user),
+    ];
     }
 
     private function formatAuthResponse(User $user): array

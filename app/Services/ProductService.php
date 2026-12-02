@@ -11,6 +11,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 class ProductService
@@ -100,21 +101,20 @@ class ProductService
         return $updatedProduct->load(['categories', 'user', 'supplier']);
     }
 
-    public function deleteProduct(Product $product): bool
+    public function deleteProduct(Product $product): void
     {
         if ($product->stockMovements()->exists()) {
-            return false;
-        }
+            throw ValidationException::withMessages([
+                'product' => 'Product cannot be deleted because it has stock movements.',
+        ]);
+    }
 
         $image = $product->image;
 
-        $deleted = (bool) $product->delete();
+        $product->delete();
 
-        if ($deleted) {
-            $this->imageStorage->delete($image);
-        }
+        $this->imageStorage->delete($image);
 
-        return $deleted;
     }
 
     public function getProducts(?int $categoryId = null): LengthAwarePaginator

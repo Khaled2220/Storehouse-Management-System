@@ -37,18 +37,9 @@ class ProfileController extends Controller
 
     public function destroy(DeleteProfileRequest $request): RedirectResponse
     {
-        $deleted = $this->profileService->deleteProfile($request->user());
-
-        if (! $deleted) {
-            return redirect()->route('profile')
-                ->with('error', 'Your Account could not be Deleted.');
-        }
+       $this->profileService->deleteProfile($request->user());
 
         $this->authService->logout();
-
-        $request->session()->invalidate();
-
-        $request->session()->regenerateToken();
 
         return redirect()->route('login')
             ->with('success', 'Your Account has been Deleted Successfully.');

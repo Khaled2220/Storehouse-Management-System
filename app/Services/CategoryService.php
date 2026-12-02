@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Events\CategoryCreated;
 use App\Models\Category;
+use Illuminate\Validation\ValidationException;
 
 class CategoryService
 {
@@ -38,12 +39,14 @@ class CategoryService
         return $category->refresh();
     }
 
-    public function deleteCategory(Category $category): bool
+    public function deleteCategory(Category $category): void
     {
         if ($category->products()->exists()) {
-            return false;
+            throw ValidationException::withMessages([
+                'category' => 'Category cannot be deleted because it has linked products.',
+        ]);
         }
 
-        return (bool) $category->delete();
+        $category->delete();
     }
 }

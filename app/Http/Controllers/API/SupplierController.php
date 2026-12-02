@@ -92,13 +92,6 @@ class SupplierController extends Controller
     {
         $deleted = $this->supplierService->deleteSupplier($supplier);
 
-        if (! $deleted) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Cannot delete supplier because it has products.',
-            ], 422);
-        }
-
         return response()->json([
             'status' => true,
             'message' => 'Supplier deleted successfully.',

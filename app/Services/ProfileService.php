@@ -19,9 +19,9 @@ class ProfileService
         return $user->refresh();
     }
 
-    public function deleteProfile(User $user): bool
+    public function deleteProfile(User $user): void
     {
-        return (bool) $user->delete();
+        $user->delete();
     }
 
     public function getProfilePageData(User $user): array

@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Throwable;
 
 class SupplierService
@@ -33,14 +34,16 @@ class SupplierService
 
                 $data['logo'] = $storedLogo;
             }
-            
+
             $supplier = DB::transaction(function () use ($data) {
                 return Supplier::create($data);
             });
         } 
         
         catch (Throwable $exception) {
-            $this->logoStorage->delete($storedLogo);
+            if ($storedLogo !== null) {
+                $this->logoStorage->delete($storedLogo);
+            }
 
             throw $exception;
         }
@@ -79,7 +82,9 @@ class SupplierService
         }
         
         catch (Throwable $exception) {
-            $this->logoStorage->delete($newLogo);
+            if ($newLogo !== null) {
+                $this->logoStorage->delete($newLogo);
+            }
 
             throw $exception;
         }
@@ -94,35 +99,27 @@ class SupplierService
     /**
      * Delete a supplier only when it has no products.
      */
-    public function deleteSupplier(Supplier $supplier): bool
+    public function deleteSupplier(Supplier $supplier): void
     {
-        $result = DB::transaction(function () use ($supplier) {
+        $logo = DB::transaction(function () use ($supplier) {
             $lockedSupplier = Supplier::query()
                 ->lockForUpdate()
                 ->findOrFail($supplier->id);
 
             if ($lockedSupplier->products()->exists()) {
-                return false;
+                throw ValidationException::withMessages([
+                    'supplier' => 'Cannot delete supplier because it has products.',
+                ]);
             }
 
             $logo = $lockedSupplier->logo;
 
-            $deleted = $lockedSupplier->delete();
+            $lockedSupplier->delete();
 
-            if (! $deleted) {
-                return false;
-            }
-
-            return ['logo' => $logo];
+            return $logo ;
         });
 
-        if ($result === false) {
-            return false;
-        }
-
-        $this->logoStorage->delete($result['logo']);
-
-        return true;
+        $this->logoStorage->delete($logo);
     }
 
     public function getAllSuppliers(): LengthAwarePaginator

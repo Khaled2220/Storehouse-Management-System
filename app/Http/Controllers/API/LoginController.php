@@ -19,19 +19,13 @@ class LoginController extends Controller
     {
         $result = $this->authService->login($request->validated());
 
-        if (! $result) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Invalid email or password',
-            ], 401);
-        }
-
         return response()->json([
-            'status' => true,
-            'message' => 'Login successful',
+            'status' => $result['status'],
+            'message' => $result['message'] ?? 'Login successful', ...($result['status'] ? [
             'access_token' => $result['access_token'],
             'token_type' => $result['token_type'],
             'user' => new UserResource($result['user']),
-        ]);
+            ] : []),
+        ], $result['http_status'] ?? 200);
     }
 }

@@ -48,15 +48,7 @@ class StockMovementController extends Controller
 
     public function edit(EditStockMovementRequest $request, StockMovement $stockMovement): View 
     {
-        $options = $this->stockMovementService->getMovementFormOptions();
-
-        return view('stock-movements.edit')
-            ->with('movement', $stockMovement->load([
-                'product',
-                'supplier',
-                'creator',
-            ]))
-            ->with($options);
+        return view('stock-movements.edit',$this->stockMovementService->getMovementEditData($stockMovement));
     }
 
     public function update(UpdateStockMovementRequest $request, StockMovement $stockMovement): RedirectResponse 

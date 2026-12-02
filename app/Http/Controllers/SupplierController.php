@@ -88,15 +88,7 @@ class SupplierController extends Controller
      */
     public function destroy(Supplier $supplier): RedirectResponse
     {
-        $deleted = $this->supplierService->deleteSupplier($supplier);
-
-        if (! $deleted) {
-            return redirect()->route('suppliers.index')
-                ->with(
-                    'error',
-                    'Supplier Cannot Be Deleted Because It Has Products.'
-                );
-        }
+        $this->supplierService->deleteSupplier($supplier);
 
         return redirect()->route('suppliers.index')
             ->with('success', 'Supplier Deleted Successfully');

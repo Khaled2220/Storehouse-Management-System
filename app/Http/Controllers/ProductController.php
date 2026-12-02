@@ -80,12 +80,7 @@ class ProductController extends Controller
      */
     public function destroy(Product $product): RedirectResponse
     {
-        $deleted = $this->productService->deleteProduct($product);
-
-        if (! $deleted) {
-            return redirect()->route('products.index')
-                ->with('error', 'Product Could Not be Deleted');
-        }
+        $this->productService->deleteProduct($product);
 
         return redirect()->route('products.index')
             ->with('success', 'Product Deleted Successfully');

@@ -56,15 +56,7 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
-        $deleted = $this->categoryService->deleteCategory($category);
-
-        if (! $deleted) {
-            return redirect()->route('categories.index')
-                ->with(
-                    'error',
-                    'Category cannot be deleted because it has linked products'
-                );
-        }
+        $this->categoryService->deleteCategory($category);
 
         return redirect()->route('categories.index')
             ->with('success', 'Category Deleted Successfully');

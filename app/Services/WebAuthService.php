@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\UserType;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
 
 class WebAuthService
 {
@@ -15,13 +16,26 @@ class WebAuthService
         return User::create($data);
     }
 
-    public function attemptLogin(array $credentials): bool
+    public function attemptLogin(array $credentials): RedirectResponse
     {
-        return Auth::attempt($credentials);
+        if (! Auth::attempt($credentials)) {
+        return redirect()
+            ->route('login')
+            ->withErrors(['email' => 'Invalid email or password'])
+            ->onlyInput('email');
+        }
+
+        request()->session()->regenerate();
+
+        return redirect()->route('products.index');
     }
 
     public function logout(): void
     {
         Auth::logout();
+
+        request()->session()->invalidate();
+
+        request()->session()->regenerateToken();
     }
 }

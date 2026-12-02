@@ -91,14 +91,7 @@ class ProductController extends Controller
      */
     public function destroy(Product $product): JsonResponse
     {
-        $deleted = $this->productService->deleteProduct($product);
-
-        if (! $deleted) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Product could not be deleted.',
-            ], 500);
-        }
+        $this->productService->deleteProduct($product);
 
         return response()->json([
             'status' => true,
