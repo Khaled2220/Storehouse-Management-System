@@ -12,7 +12,7 @@ class StockMovementPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->isAdmin();
+        return true;
     }
 
     /**
@@ -20,7 +20,7 @@ class StockMovementPolicy
      */
     public function view(User $user, StockMovement $stockMovement): bool
     {
-        return $user->isAdmin();
+        return true;
     }
 
     /**
@@ -36,7 +36,7 @@ class StockMovementPolicy
      */
     public function update(User $user, StockMovement $stockMovement): bool
     {
-        return $user->isAdmin();
+        return false;
     }
 
     /**
@@ -46,4 +46,5 @@ class StockMovementPolicy
     {
         return false;
     }
+    
 }

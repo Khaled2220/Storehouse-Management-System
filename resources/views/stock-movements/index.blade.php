@@ -70,6 +70,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
+
                                 <label for="quantity">Quantity</label>
                                 <input type="number" name="quantity" id="quantity" class="form-control" min="1" step="1" value="{{ old('quantity') }}" required>
 
@@ -81,6 +82,7 @@
 
                         <div class="col-md-6">
                             <div class="form-group">
+                                
                                 <label for="movement_date">Movement Date</label>
                                 <input type="date" name="movement_date" id="movement_date" class="form-control" value="{{ old('movement_date', now()->toDateString()) }}" required>
 
@@ -144,69 +146,72 @@
         </div>
     @endcan
 
-    <h3>Filter Stock Movements</h3>
+    @if (auth()->user()?->isAdmin())
 
-    <form action="{{ route('stock-movements.index') }}" method="GET">
-        <div class="row">
-            <div class="col-md-3">
-                <div class="form-group">
-                    <label for="filter_product_id">Product</label>
+        <h3>Filter Stock Movements</h3>
 
-                    <select name="product_id" id="filter_product_id" class="form-control">
+        <form action="{{ route('stock-movements.index') }}" method="GET">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="filter_product_id">Product</label>
 
-                        <option value="">All Products</option>
+                        <select name="product_id" id="filter_product_id" class="form-control">
 
-                        @foreach ($products as $product)
-                            <option value="{{ $product->id }}" {{ ($filters['product_id'] ?? '') == $product->id ? 'selected' : '' }}>
-                                {{ $product->name }}
-                            </option>
-                        @endforeach
-                    </select>
+                            <option value="">All Products</option>
+
+                            @foreach ($products as $product)
+                                <option value="{{ $product->id }}" {{ ($filters['product_id'] ?? '') == $product->id ? 'selected' : '' }}>
+                                    {{ $product->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
-            </div>
 
-            <div class="col-md-3">
-                <div class="form-group">
-                    <label for="filter_type">Movement Type</label>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="filter_type">Movement Type</label>
 
-                    <select name="type" id="filter_type" class="form-control">
+                        <select name="type" id="filter_type" class="form-control">
    
-                        <option value="">All Types</option>
+                            <option value="">All Types</option>
 
-                        <option value="in" {{ ($filters['type'] ?? '') === 'in' ? 'selected' : '' }}>
-                            Stock In
-                        </option>
+                            <option value="in" {{ ($filters['type'] ?? '') === 'in' ? 'selected' : '' }}>
+                                Stock In
+                            </option>
 
-                        <option value="out" {{ ($filters['type'] ?? '') === 'out' ? 'selected' : '' }}>
-                            Stock Out
-                        </option>
-                    </select>
+                            <option value="out" {{ ($filters['type'] ?? '') === 'out' ? 'selected' : '' }}>
+                                Stock Out
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="date_from">Date From</label>
+                        <input type="date" name="date_from" id="date_from" class="form-control" value="{{ $filters['date_from'] ?? '' }}">
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="date_to">Date To</label>
+                        <input type="date" name="date_to" id="date_to" class="form-control" value="{{ $filters['date_to'] ?? '' }}">
+                    </div>
                 </div>
             </div>
 
-            <div class="col-md-3">
-                <div class="form-group">
-                    <label for="date_from">Date From</label>
-                    <input type="date" name="date_from" id="date_from" class="form-control" value="{{ $filters['date_from'] ?? '' }}">
-                </div>
-            </div>
+            <button type="submit" class="btn btn-default">
+                Apply Filters
+            </button>
 
-            <div class="col-md-3">
-                <div class="form-group">
-                    <label for="date_to">Date To</label>
-                    <input type="date" name="date_to" id="date_to" class="form-control" value="{{ $filters['date_to'] ?? '' }}">
-                </div>
-            </div>
-        </div>
-
-        <button type="submit" class="btn btn-default">
-            Apply Filters
-        </button>
-
-        <a href="{{ route('stock-movements.index') }}" class="btn btn-default">
-            Clear Filters
-        </a>
-    </form>
+            <a href="{{ route('stock-movements.index') }}" class="btn btn-default">
+                Clear Filters
+            </a>
+        </form>
+    @endif
 
     <h3>Movement History</h3>
 
@@ -226,7 +231,6 @@
                         <th>Note</th>
                         <th>Attachment</th>
                         <th>Recorded By</th>
-                        <th>Action</th>
                     </tr>
                 </thead>
 
@@ -281,10 +285,6 @@
                                 {{ $movement->creator?->full_name ?? 'N/A' }}
                             </td>
 
-                            <td>
-                                <a href="{{ route('stock-movements.edit', $movement->id) }}" class="btn edit-btn">
-                                    Edit
-                                </a>
                         </tr>
                     @endforeach
                 </tbody>

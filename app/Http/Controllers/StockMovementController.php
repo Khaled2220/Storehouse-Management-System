@@ -2,10 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\EditStockMovementRequest;
 use App\Http\Requests\IndexStockMovementRequest;
 use App\Http\Requests\StoreStockMovementRequest;
-use App\Http\Requests\UpdateStockMovementRequest;
 use App\Models\StockMovement;
 use App\Services\StockMovementService;
 use Illuminate\Http\RedirectResponse;
@@ -44,23 +42,5 @@ class StockMovementController extends Controller
             'success',
             'Stock movement recorded successfully.'
         );
-    }
-
-    public function edit(EditStockMovementRequest $request, StockMovement $stockMovement): View 
-    {
-        return view('stock-movements.edit',$this->stockMovementService->getMovementEditData($stockMovement));
-    }
-
-    public function update(UpdateStockMovementRequest $request, StockMovement $stockMovement): RedirectResponse 
-    {
-        $this->stockMovementService->updateMovement(
-            $stockMovement,
-            $request->validated(),
-            $request->file('attachment')
-        );
-
-        return redirect()
-            ->route('stock-movements.index')
-            ->with('success', 'Stock movement updated successfully.');
     }
 }

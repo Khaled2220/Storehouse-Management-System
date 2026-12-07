@@ -15,7 +15,7 @@ return new class extends Migration
             $table->foreignId('supplier_id')
                 ->nullable()
                 ->constrained('suppliers')
-                ->nullOnDelete();
+                ->restrictOnDelete();
         });
     }
 

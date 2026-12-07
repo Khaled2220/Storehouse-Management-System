@@ -69,15 +69,6 @@
     </div>
 
     <div class="form-group">
-        <label for="quantity">Quantity:</label>
-        <input type="number" id="quantity" name="quantity" class="form-control" value="{{ old('quantity', $product->quantity ?? '') }}" min="0" required>
-        
-        @error('quantity')
-            <small class="text-danger">{{ $message }}</small>
-        @enderror
-    </div>
-
-    <div class="form-group">
         <label for="price">Price:</label>
         <input type="number" id="price" name="price" class="form-control" value="{{ old('price', $product->price ?? '') }}" min="0" step="0.01" required>
         

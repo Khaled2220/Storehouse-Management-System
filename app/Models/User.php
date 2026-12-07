@@ -61,4 +61,9 @@ class User extends Authenticatable
     {
         return $query->where('user_type', UserType::USER->value);
     }
+
+    public function stockMovements(): HasMany
+    {
+        return $this->hasMany(StockMovement::class,'created_by');
+    }
 }

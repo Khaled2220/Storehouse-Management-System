@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Validation\ValidationException;
 
 class ProfileService
 {
@@ -21,6 +22,12 @@ class ProfileService
 
     public function deleteProfile(User $user): void
     {
+        if($user->stockMovements()->exists()){
+            throw ValidationException::withMessages([
+                'user' => 'User can not be deleted because they have recorded stock movements.'
+            ]);    
+        }
+
         $user->delete();
     }
 

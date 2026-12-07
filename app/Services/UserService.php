@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\User;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class UserService
@@ -28,9 +29,15 @@ class UserService
         return $user->refresh();
     }
 
-    public function deleteUser(User $user): bool
+    public function deleteUser(User $user): void
     {
-        return (bool) $user->delete();
+        if($user->stockMovements()->exists()){
+            throw ValidationException::withMessages([
+                'user' => 'User can not be deleted because they have recorded stock movements.' 
+            ]);
+        }
+
+        $user->delete();
     }
 
     public function getUserPageData(User $user): array

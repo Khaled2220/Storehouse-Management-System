@@ -70,13 +70,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/stock-movements', [StockMovementController::class, 'store'])
         ->name('stock-movements.store');
-
-    Route::get('/stock-movements/{stockMovement}/edit', [StockMovementController::class, 'edit'])
-        ->name('stock-movements.edit');
-    
-    Route::put('/stock-movements/{stockMovement}', [StockMovementController::class, 'update'])
-        ->name('stock-movements.update');
-    
+   
 
     Route::get('/profile', [ProfileController::class, 'index'])
         ->name('profile');

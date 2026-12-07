@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('products_categories', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('product_id')->constrained()->onDelete('cascade');
-            $table->foreignId('category_id')->constrained()->onDelete('cascade');
+            $table->foreignId('product_id')->constrained()->restrictOnDelete();
+            $table->foreignId('category_id')->constrained()->restrictOnDelete();
             $table->timestamps();
         });
     }
